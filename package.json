@@ -1,0 +1,27 @@
+{
+  "name": "mvc-fetch",
+  "version": "1.0.0",
+  "description": "",
+  "main": "usersFetch.js",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon --exec ts-node project/src/usersFetch.ts",
+    "build": "tsc",
+    "start": "node project/src/usersFetch.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.2.3",
+    "nodemon": "^3.1.11",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.4",
+    "express": "^5.2.1",
+    "node-fetch": "^3.3.2"
+  }
+}

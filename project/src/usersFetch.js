@@ -1,0 +1,48 @@
+import express from "express";
+import validate from "./middlewares/validate.js";
+import { writeFile, readFile } from "fs/promises";
+import path from "path";
+import { fileURLToPath } from "url";
+const app = express();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+app.get("/portfolio/:username", validate, async (req, res) => {
+    const { username } = req.params;
+    try {
+        const response = await fetch(`https://api.github.com/users/${username}`);
+        if (!response.ok) {
+            return res.status(400).json({ error: "user not found" });
+        }
+        const data = await response.json();
+        const userData = {
+            name: data.name,
+            username: data.login,
+            followers: data.followers,
+            following: data.following,
+        };
+        res.status(200).json(userData);
+        if (userData) {
+            const filePath = path.join(__dirname, "database", "data.json");
+            const fileContent = await readFile(filePath, "utf8");
+            let dataArray = [];
+            try {
+                const parsed = fileContent ? JSON.parse(fileContent) : [];
+                dataArray = Array.isArray(parsed) ? parsed : [parsed];
+            }
+            catch {
+                dataArray = [];
+            }
+            dataArray.push(userData);
+            await writeFile(filePath, JSON.stringify(dataArray, null, 2), "utf8");
+            // JSON.stringify([userData], null, 2))
+        }
+    }
+    catch (error) {
+        console.error("Error fetching user data:", error);
+        return res.status(500).json({ error: "Internal server error" });
+    }
+});
+app.listen(3000, () => {
+    console.log("Server is running on port 3000");
+});
+//# sourceMappingURL=usersFetch.js.map
