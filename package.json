@@ -5,7 +5,8 @@
   "main": "usersFetch.js",
   "type": "module",
   "scripts": {
-    "dev": "nodemon --exec ts-node project/src/usersFetch.ts",
+    "dev": "nodemon --exec node --loader ts-node/esm project/src/app.js"
+,
     "build": "tsc",
     "start": "node project/src/usersFetch.js"
   },

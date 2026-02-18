@@ -12,5 +12,11 @@
     "username": "john",
     "followers": 195,
     "following": 71
+  },
+  {
+    "name": "John McGrath",
+    "username": "john",
+    "followers": 195,
+    "following": 71
   }
 ]

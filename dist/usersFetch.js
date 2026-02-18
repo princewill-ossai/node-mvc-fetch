@@ -1,11 +1,17 @@
 import express from "express";
-import validate from "./middlewares/validate.js";
 import { writeFile, readFile } from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
 const app = express();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const validate = (req, res, next) => {
+    const { username } = req.params;
+    if (!username || typeof username !== "string") {
+        return res.status(400).json({ error: "Invalid username" });
+    }
+    next();
+};
 app.get("/portfolio/:username", validate, async (req, res) => {
     const { username } = req.params;
     try {
